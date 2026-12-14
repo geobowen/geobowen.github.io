@@ -1,23 +1,54 @@
 ---
 permalink: /
-title: "About me"
-author_profile: true
-redirect_from: 
+title: "Reading the Earth from above"
+layout: landing
+author_profile: false
+redirect_from:
   - /about/
   - /about.html
+
+hero:
+  eyebrow: "Postdoctoral Associate · Yale University"
+  lead: >-
+    I'm a remote sensing and geospatial scientist. I build AI methods that pull spatially
+    explicit information out of satellite and aerial imagery, from individual animals to
+    hundreds of thousands of desert landforms, and use it to study ecological and
+    environmental systems at large scales.
+  chips:
+    - { icon: satellite, label: "Earth observation" }
+    - { icon: brain, label: "Deep learning" }
+    - { icon: paw, label: "Wildlife ecology" }
+
+themes:
+  - icon: satellite
+    title: Satellite detection of wildlife
+    text: >-
+      Finding individual animals in very-high-resolution imagery with deep learning,
+      validated against aerial census data, so populations can be monitored across whole landscapes.
+  - icon: diagram-project
+    title: Spatial ecology & disease
+    text: >-
+      Turning detections into herd-level spatial structure (neighbour distances, extent, networks)
+      and linking that structure to the prevalence of infectious diseases (bovine tuberculosis).
+  - icon: mountain-sun
+    title: Landforms at scale
+    text: >-
+      Mapping and measuring aeolian landforms such as yardangs and dunes by the hundreds of thousands,
+      then modelling the environmental factors that drive their development.
+  - icon: database
+    title: Geodata & software
+    text: >-
+      Building the tools behind the analysis: a cross-platform GIS application for coastal
+      monitoring, a collaborative platform for processing and sharing remote sensing data,
+      and spatial databases for cultural-heritage geodata.
+
+collab: >-
+  I'm always happy to talk about AI for Earth observation or large-scale geospatial applications
+  in ecological and environmental research, whether that's a collaboration, a dataset or a question.
 ---
-I am a dedicated and accomplished PhD specializing in Remote Sensing and Geographic Information (GIS) from the [School of Earth Sciences](http://earth.zju.edu.cn/) at [Zhejiang University](https://www.zju.edu.cn/english/), supervised by Prof. [Ninghua Chen](https://person.zju.edu.cn/en/0095108) in 2023. I also studied in the [Department of Geoinformatics – Z_GIS](https://www.plus.ac.at/geoinformatik/?lang=en) at the [University of Salzburg](https://www.plus.ac.at/?lang=en) (2021-2022) as a visiting PhD student, supervised by Prof. Dr. [Thomas Blaschke](https://www.plus.ac.at/geoinformatik/department/team/blaschke-thomas/?lang=en). My research interests lie in the fields of remote sensing, geospatial analysis, and (deep) machine learning, with a focus on developing new methods that integrate these techniques to address challenges in environmental science.
 
-I am seeking challenging opportunities where I can apply my technical expertise and research experience in solving real-world problems and developing innovative solutions for diverse fields. I am confident that being well-motivated, diligent, detail-oriented, and analytical I should be able to contribute to the future success of my employer. 
+I am a **Postdoctoral Associate** in the [Department of Ecology and Evolutionary Biology](https://eeb.yale.edu/) at **Yale University**, working with [Prof. Vanessa Ezenwa](https://eeb.yale.edu/people/faculty/vanessa-ezenwa). My research develops AI-driven methods to extract and quantify spatially explicit information from remote sensing imagery. I then integrate these observations with complementary data to uncover large-scale spatiotemporal patterns and their drivers across environmental and ecological systems.
 
-**You can find my CV here**: [CV](../assets/Bowen_Gao_CV_September_2024.pdf)/[简历](../assets/高博文_简历_2024.pdf)
+At Yale, I use satellite imagery to **detect African buffalo across Kruger National Park** and to ask how the spatial organization of herds relates to the prevalence of **infectious diseases**. This work brings together remote sensing, machine learning, conservation biology and disease ecology.
 
-
-
-Research Interest
-======
-- Remote Sensing Image Analysis  
-- Geospatial Data Science  
-- (Deep) Machine Learning Application in the field of Earth Observation  
-- Geomorphology  
-
+I received my **PhD in Remote Sensing & GIS** from the [School of Earth Sciences](http://earth.zju.edu.cn/) at [Zhejiang University](https://www.zju.edu.cn/english/) (2023), advised by [Prof. Ninghua Chen](https://person.zju.edu.cn/en/0095108). For my dissertation, I developed CNN models that mapped **more than 680,000 yardangs** across the Qaidam Basin and identified the environmental drivers of their development. I was also a visiting PhD fellow at the [Department of Geoinformatics – Z_GIS](https://www.plus.ac.at/geoinformatik/?lang=en), University of Salzburg, with [Prof. Thomas Blaschke](https://www.plus.ac.at/geoinformatik/department/team/blaschke-thomas/?lang=en).

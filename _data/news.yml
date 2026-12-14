@@ -1,0 +1,22 @@
+# Homepage "News" timeline, newest first. Markdown allowed in text.
+- date: "Nov 2026"
+  icon: file-lines
+  text: "**Coinfection in context**, a framework for parasite interactions, published in *Phil. Trans. R. Soc. B*."
+- date: "Oct 2026"
+  icon: person-chalkboard
+  text: "Oral talk on **satellite-based analysis of wildlife spatial organization and disease prevalence** at the Yale EEB Postdoc Bonanza."
+- date: "Jun 2026"
+  icon: person-chalkboard
+  text: "Poster on **linking disease prevalence to wildlife spatial organization** with very-high-resolution satellite imagery at **EEID 2026**."
+- date: "Jan 2026"
+  icon: file-lines
+  text: "Paper on **interpretable machine learning for inverted-channel morphology** in the Qaidam Basin published in *Geomorphology*."
+- date: "Apr 2025"
+  icon: briefcase
+  text: "Joined the **Ezenwa Lab** in Ecology & Evolutionary Biology at **Yale University** as a Postdoctoral Associate."
+- date: "Dec 2024"
+  icon: file-lines
+  text: "**Large-scale mapping of 680k+ yardangs** and their environmental drivers published in *Geomorphology*."
+- date: "Sep 2023"
+  icon: graduation-cap
+  text: "Received my **PhD in Remote Sensing & GIS** from Zhejiang University."

@@ -1,0 +1,211 @@
+# Projects shown on /projects/ (and on the homepage when featured: true).
+#
+# Fields
+#   id        unique slug (used as the anchor: /projects/#id)
+#   title     card title
+#   period    free text, e.g. "2025 – present"
+#   status    ongoing | published | completed
+#   place     institution / where the work was done
+#   category  used by the filter chips: wildlife | landforms | hazards | geodata
+#   image     optional, path under /images/ — without it the card gets a generated cover
+#   icon      Font Awesome 6 icon name for the generated cover (without the "fa-" prefix)
+#   summary   one or two sentences (markdown allowed)
+#   highlights list of bullet points (markdown allowed)
+#   tags      short tech/topic chips
+#   metrics   optional list of {value, label} shown as big numbers
+#   links     list of {label, url, type}; type = paper | code | data | web | talk | fork
+
+- id: buffalo-detection
+  title: Counting African buffalo from space
+  period: 2025 – present
+  status: ongoing
+  place: Yale University · Ezenwa Lab
+  category: wildlife
+  icon: satellite
+  featured: true
+  summary: >-
+    A deep-learning workflow that finds individual African buffalo in very-high-resolution
+    satellite imagery across Kruger National Park, South Africa, and checks those detections
+    against independent aerial census data.
+  highlights:
+    - Built training and validation datasets and an Efficient U-Net detection model for individual animals.
+    - Evaluated performance with individual- and group-level, spatially explicit metrics.
+    - Applied the model at landscape scale and cross-validated against aerial censuses and long-term species distributions.
+  tags: [PyTorch, U-Net, VHR satellite imagery, Object detection, HPC]
+  links:
+    - { label: "Manuscript in preparation", type: paper }
+    - { label: "Wildebeest-UNet (reference pipeline)", url: "https://github.com/geobowen/Wildebeest-UNet", type: fork }
+    - { label: "Data-centric segmentation methods", url: "https://github.com/geobowen/data-centric-satellite-segmentation", type: fork }
+
+- id: wildlife-disease
+  title: Herd spatial organization & bovine tuberculosis
+  period: 2025 – present
+  status: ongoing
+  place: Yale University · Ezenwa Lab
+  category: wildlife
+  icon: diagram-project
+  featured: true
+  summary: >-
+    Turns satellite-detected animal locations into measures of how herds are spatially organized,
+    then links those measures to bovine tuberculosis (bTB) prevalence.
+  highlights:
+    - Herd-level metrics including nearest-neighbour distances, spatial extent and network-based measures.
+    - Combines satellite observations with captive experiments, GPS telemetry and disease-surveillance data.
+    - Draws on remote sensing, machine learning, disease ecology and behavioural ecology.
+  tags: [Spatial statistics, Network analysis, Disease ecology, GPS telemetry]
+  links:
+    - { label: "Oral talk · Yale EEB Postdoc Bonanza 2026", type: talk }
+    - { label: "Poster · EEID 2026", type: talk }
+
+- id: yardang-mrcnn
+  title: Automated characterization of yardangs with Mask R-CNN
+  period: 2018 – 2021
+  status: published
+  place: Zhejiang University
+  category: landforms
+  image: projects/yardang-mrcnn.jpg
+  image_credit: "Imagery © Google Earth"
+  icon: mountain-sun
+  featured: true
+  summary: >-
+    An instance-segmentation model that detects, delineates and classifies three types of
+    yardangs (long-ridge, mesa, whaleback) in Google Earth imagery. The project also produced
+    a published COCO-format training dataset.
+  highlights:
+    - Built and published a COCO-format geospatial dataset for yardang segmentation.
+    - Tested how accuracy changes with image resolution and spatial content.
+    - Test set of 90 patches containing 768 yardangs.
+  metrics:
+    - { value: "0.869", label: "mAP@0.50" }
+    - { value: "0.74", label: "mean IoU" }
+  tags: [Mask R-CNN, TensorFlow, Keras, Instance segmentation, COCO]
+  links:
+    - { label: "Remote Sensing (2021)", url: "https://doi.org/10.3390/rs13040733", type: paper }
+    - { label: "mrcnn4yardang", url: "https://github.com/geobowen/mrcnn4yardang", type: code }
+
+- id: yardang-qaidam
+  title: Mapping 680,000+ yardangs across the Qaidam Basin
+  period: 2019 – 2025
+  status: published
+  place: Zhejiang University
+  category: landforms
+  icon: earth-asia
+  featured: true
+  summary: >-
+    Basin-scale deep-learning mapping of yardangs, with each landform's geometry measured and
+    their abundance linked to wind, soil, topography and climate using structural equation modelling.
+  highlights:
+    - Mapped more than 680,000 individual yardangs with the trained CNN model.
+    - Automated workflows to measure length, width, area, aspect and orientation of every landform.
+    - Used PLS-SEM, spatial autocorrelation (Moran's I) and ERA5 reanalysis to find the environmental drivers of yardang development.
+  metrics:
+    - { value: "680k+", label: "yardangs mapped" }
+  tags: [Deep learning, PLS-SEM, Moran's I, ERA5, QGIS automation, GDAL]
+  links:
+    - { label: "Geomorphology (2025)", url: "https://doi.org/10.1016/j.geomorph.2024.109575", type: paper }
+    - { label: "yardang-pls-sem", url: "https://github.com/geobowen/yardang-pls-sem", type: code }
+
+- id: dune-dynamics
+  title: Yardang-controlled dune morphology & dynamics
+  period: 2020 – 2024
+  status: published
+  place: Zhejiang University
+  category: landforms
+  image: projects/linear-dune.jpg
+  icon: wind
+  summary: >-
+    How yardang fields shape the form and migration of nearby dunes, studied with remote sensing
+    and numerical simulations. Linear dune crests are extracted automatically with a line-segment
+    detector and compared with wind-regime analysis.
+  highlights:
+    - Automatic extraction of linear dune crest lines from imagery (C implementation of LSD).
+    - Wind-rose and sand-transport analysis of the dune field.
+  tags: [C, MATLAB, Line segment detection, Aeolian geomorphology]
+  links:
+    - { label: "Catena (2024)", url: "https://doi.org/10.1016/j.catena.2023.107697", type: paper }
+    - { label: "lsd-dune", url: "https://github.com/geobowen/lsd-dune", type: code }
+
+- id: landslide-mapping
+  title: Deep-learning landslide mapping from multispectral & SAR imagery
+  period: 2021 – 2022
+  status: completed
+  place: University of Salzburg · Z_GIS
+  category: hazards
+  icon: hill-rockslide
+  summary: >-
+    Automated landslide inventory mapping with Mask R-CNN and U-Net on multispectral and SAR
+    imagery, carried out with the Risk, Hazard & Climate and EO Analytics groups during a visiting
+    PhD fellowship.
+  highlights:
+    - Compared instance-segmentation (Mask R-CNN) and semantic-segmentation (U-Net) approaches.
+    - Benchmarked on the multi-sensor Landslide4Sense dataset.
+  tags: [U-Net, Mask R-CNN, Sentinel-1/2, SAR, Hazard mapping]
+  links:
+    - { label: "Landslide4Sense baseline", url: "https://github.com/geobowen/Landslide4Sense-2022", type: fork }
+
+- id: geofeatures
+  title: Computer vision for geological & geomorphological features
+  period: 2018 – 2026
+  status: published
+  place: Zhejiang University · collaborations
+  category: landforms
+  icon: layer-group
+  summary: >-
+    Collaborative work on extracting structural and geomorphic features (dykes and fractures,
+    triangular facets, inverted channels, seafloor morphotectonics) from UAV, satellite and
+    bathymetric data.
+  highlights:
+    - Semi-automatic mapping of dykes and fractures from UAV photogrammetry (Sijiao Island).
+    - Edge-detection-based extraction of the attitude (orientation) of triangular facets.
+    - Interpretable machine learning for the drivers of inverted-channel morphology (student mentee project).
+  tags: [UAV photogrammetry, Agisoft Metashape, Edge detection, Interpretable ML]
+  links:
+    - { label: "J. Structural Geology (2020)", url: "https://doi.org/10.1016/j.jsg.2019.103971", type: paper }
+    - { label: "Earth Science (2021)", url: "https://doi.org/10.3799/dqkx.2021.060", type: paper }
+    - { label: "Geomorphology (2026)", url: "https://doi.org/10.1016/j.geomorph.2026.110160", type: paper }
+    - { label: "Marine Geology (2021)", url: "https://doi.org/10.1016/j.margeo.2021.106421", type: paper }
+
+- id: jinshow
+  title: Jinshow World Silk Interactive Map
+  period: 2020 – 2022
+  status: completed
+  place: China National Silk Museum
+  category: geodata
+  icon: map-location-dot
+  summary: >-
+    A geospatial information database and public demonstration platform for world silk cultural
+    heritage, funded by the National Key R&D Program of China.
+  highlights:
+    - Designed geospatial databases and data-integration workflows for mixed cultural-relic and geographic datasets.
+    - Coordinated data collection, integration, quality control, spatialization and database maintenance across stakeholders.
+  tags: [PostgreSQL, PostGIS, Python, Data engineering]
+  links:
+    - { label: "Live platform", url: "http://jinshow.chinasilkmuseum.com/", type: web }
+
+- id: rs-platform
+  title: Extensible remote sensing collaboration platform
+  period: 2022 – 2024
+  status: published
+  place: Zhejiang University
+  category: geodata
+  icon: cubes
+  summary: >-
+    Architecture design and a prototype for a modular platform where teams process and share
+    remote sensing data together.
+  tags: [System design, Web GIS, Microservices]
+  links:
+    - { label: "IJGI (2024)", url: "https://doi.org/10.3390/ijgi13030083", type: paper }
+
+- id: coastal-gis
+  title: Coastal environmental monitoring GIS application
+  period: 2018 – 2019
+  status: completed
+  place: Second Institute of Oceanography, MNR
+  category: geodata
+  icon: water
+  summary: >-
+    A cross-platform desktop GIS for managing and processing raster and vector data in offshore
+    environmental research, with technical documentation and user support.
+  tags: [C++, Qt, QGIS API, Desktop GIS]
+  links: []
+

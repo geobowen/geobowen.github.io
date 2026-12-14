@@ -1,0 +1,117 @@
+# Publications for /publications/ and the homepage.
+# - "Gao, B." / "Gao B." is bolded automatically in the author string.
+# - Prefix a student mentee's name with * (as in the CV).
+# - first_author: true marks first-author papers ("Selected" on the homepage).
+# - status: published | preparation
+# - optional: code (URL), project (id from _data/projects.yml), note
+
+- year: 2026
+  status: published
+  authors: "Weber, M.E., Atim, G., Espejo, C., Gao, B., Osew, I.L., Ramesh, A., Rogers, W., Webber, C., Ezenwa, V.O."
+  title: "Coinfection in context: a framework for understanding variability in parasite interactions"
+  venue: "Philosophical Transactions of the Royal Society B: Biological Sciences"
+  details: "381(1964), 20250283"
+  doi: "10.1098/rstb.2025.0283"
+  topic: Disease ecology
+
+- year: 2026
+  status: published
+  authors: "*Weng, X., Chen, N., Gao, B., & Jiang, X."
+  title: "Interpretable machine learning-based analysis of driving factors for inverted channel morphology in the Qaidam Basin"
+  venue: "Geomorphology"
+  details: "110160"
+  doi: "10.1016/j.geomorph.2026.110160"
+  topic: Geomorphology
+  project: geofeatures
+
+- year: 2025
+  status: published
+  first_author: true
+  authors: "Gao, B., Chen, N., Zhang, D., Xu, Y., Weng, X., Gao, W., & Jiang, X."
+  title: "Assessing environmental effects on yardang development in the Qaidam Basin: Findings based on large-scale mapping of yardangs"
+  venue: "Geomorphology"
+  details: "471, 109575"
+  doi: "10.1016/j.geomorph.2024.109575"
+  code: "https://github.com/geobowen/yardang-pls-sem"
+  topic: Deep learning · Geomorphology
+  project: yardang-qaidam
+
+- year: 2024
+  status: published
+  authors: "Gao, W., Chen, N., Chen, J., Gao, B., Xu, Y., Weng, X., & Jiang, X."
+  title: "A novel and extensible remote sensing collaboration platform: architecture design and prototype implementation"
+  venue: "ISPRS International Journal of Geo-Information"
+  details: "13(3), 83"
+  doi: "10.3390/ijgi13030083"
+  topic: Geoinformatics
+  project: rs-platform
+
+- year: 2024
+  status: published
+  authors: "Xu, Y., Chen, N., Zhang, D., Gao, B., Weng, X., & Qiu, H."
+  title: "Yardang-controlled dune morphology and dynamics in the Qaidam Basin: Insight from remote sensing and numerical simulations"
+  venue: "Catena"
+  details: "235, 107697"
+  doi: "10.1016/j.catena.2023.107697"
+  code: "https://github.com/geobowen/lsd-dune"
+  topic: Aeolian geomorphology
+  project: dune-dynamics
+
+- year: 2021
+  status: published
+  authors: "Lin, N., Xu, Y., Gao, B., Weng, X., & Chen, N."
+  title: "Semi-automatic extraction of triangular facet attitude based on edge extraction algorithm"
+  venue: "Earth Science — Journal of China University of Geosciences"
+  details: "46(10), 3753–3763"
+  doi: "10.3799/dqkx.2021.060"
+  note: "in Chinese"
+  topic: Computer vision
+  project: geofeatures
+
+- year: 2021
+  status: published
+  authors: "Xu, Y., Chen, N., Tao, C., Chen, J., & Gao, B."
+  title: "Magmato-tectonic mechanism of Southwest Indian Ridge (49°–50°E) inferred from quantitative morphotectonic analysis based on high-resolution multibeam bathymetry"
+  venue: "Marine Geology"
+  details: "434, 106421"
+  doi: "10.1016/j.margeo.2021.106421"
+  topic: Marine geomorphology
+  project: geofeatures
+
+- year: 2021
+  status: published
+  first_author: true
+  authors: "Gao, B., Chen, N., Blaschke, T., Wu, C. Q., Chen, J., Xu, Y., Yang, X., & Du, Z."
+  title: "Automated characterization of yardangs using deep convolutional neural networks"
+  venue: "Remote Sensing"
+  details: "13(4), 733"
+  doi: "10.3390/rs13040733"
+  code: "https://github.com/geobowen/mrcnn4yardang"
+  topic: Deep learning
+  project: yardang-mrcnn
+
+- year: 2020
+  status: published
+  authors: "Zhang, H., Chen, N., Gao, B., Xu, Y., & Chen, J."
+  title: "Semi-automatic mapping of dyke and dyke-related fractures using UAV-based photogrammetric data: A case study from Sijiao Island, coastal Southeastern China"
+  venue: "Journal of Structural Geology"
+  details: "132, 103971"
+  doi: "10.1016/j.jsg.2019.103971"
+  topic: UAV photogrammetry
+  project: geofeatures
+
+- year: 2026
+  status: preparation
+  first_author: true
+  authors: "Gao, B., Rogers, W., Ferreira, S., Hughey, L., Robinson, C., Stabach, J., Zaytar, A., Ezenwa, V.O."
+  title: "Scalable satellite detection of African buffalo: A deep learning approach validated against aerial census data"
+  topic: Deep learning · Wildlife
+  project: buffalo-detection
+
+- year: 2026
+  status: preparation
+  first_author: true
+  authors: "Gao, B., Rogers, W., Hlokwe, T., Hughey, L., Michel, A., Miller, M., Robinson, C., Van Schalkwyk, L., Stabach, J., Wikelski, M., Wild, T., Zaytar, A., De Klerk-Lorist, L., Buss, P., Ezenwa, V.O."
+  title: "Linking disease prevalence to wildlife spatial organization using very high-resolution satellite imagery"
+  topic: Disease ecology · Remote sensing
+  project: wildlife-disease

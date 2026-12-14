@@ -10,3 +10,6 @@ Gemfile.lock
 # Ingore files created by npm
 node_modules
 package-lock.json
+# source CV (contains phone number & referee contacts) — publish the PDF only
+*.docx
+.sass-cache/
