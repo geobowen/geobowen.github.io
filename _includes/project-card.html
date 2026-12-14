@@ -1,0 +1,68 @@
+{% include base_path %}
+{% assign p = include.p %}
+{% capture card_tag %}{% if include.compact %}a{% else %}article{% endif %}{% endcapture %}
+<{{ card_tag }} class="pcard reveal{% if include.compact %} pcard--compact{% endif %}"
+  {% if include.compact %}href="{{ base_path }}/projects/#{{ p.id }}"{% else %}id="{{ p.id }}"{% endif %}
+  data-category="{{ p.category }}">
+  <div class="pcard__cover pcard__cover--{{ p.category }}{% if p.image %} has-image{% endif %}">
+    {% if p.image %}
+      <img src="{{ base_path }}/images/{{ p.image }}" alt="{{ p.title }}" loading="lazy">
+    {% else %}
+      <span class="pcard__glyph"><i class="fas fa-{{ p.icon }}" aria-hidden="true"></i></span>
+    {% endif %}
+    <span class="status status--{{ p.status }}">{% if p.status == 'ongoing' %}<span class="pulse" aria-hidden="true"></span>{% endif %}{{ p.status }}</span>
+    {% if p.image_credit and include.compact != true %}<span class="pcard__credit">{{ p.image_credit }}</span>{% endif %}
+  </div>
+
+  <div class="pcard__body">
+    <p class="pcard__meta"><span>{{ p.period }}</span><span>{{ p.place }}</span></p>
+    <h3 class="pcard__title">{{ p.title }}</h3>
+    <p class="pcard__summary">{{ p.summary }}</p>
+
+    {% unless include.compact %}
+      {% if p.metrics %}
+        <dl class="pcard__metrics">
+          {% for m in p.metrics %}<div><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
+        </dl>
+      {% endif %}
+
+      {% if p.highlights %}
+        <details class="pcard__details">
+          <summary>What I did</summary>
+          <ul>
+            {% for h in p.highlights %}<li>{{ h | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    {% endunless %}
+
+    <ul class="tags" aria-label="Tags">
+      {% for t in p.tags %}{% if include.compact and forloop.index > 3 %}{% break %}{% endif %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+
+    {% unless include.compact %}
+      {% if p.links.size > 0 %}
+        <div class="pcard__links">
+          {% for l in p.links %}
+            {% case l.type %}
+              {% when 'code' %}{% assign ic = 'fab fa-github' %}
+              {% when 'fork' %}{% assign ic = 'fas fa-code-branch' %}
+              {% when 'paper' %}{% assign ic = 'fas fa-file-lines' %}
+              {% when 'data' %}{% assign ic = 'fas fa-database' %}
+              {% when 'web' %}{% assign ic = 'fas fa-globe' %}
+              {% when 'talk' %}{% assign ic = 'fas fa-person-chalkboard' %}
+              {% else %}{% assign ic = 'fas fa-link' %}
+            {% endcase %}
+            {% if l.url %}
+              <a class="lnk lnk--{{ l.type }}" href="{{ l.url }}" target="_blank" rel="noopener"><i class="{{ ic }}" aria-hidden="true"></i> {{ l.label }}</a>
+            {% else %}
+              <span class="lnk lnk--{{ l.type }} lnk--static"><i class="{{ ic }}" aria-hidden="true"></i> {{ l.label }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% else %}
+      <span class="pcard__more">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    {% endunless %}
+  </div>
+</{{ card_tag }}>

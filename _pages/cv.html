@@ -1,0 +1,86 @@
+---
+layout: archive
+title: "Curriculum Vitae"
+permalink: /cv/
+author_profile: true
+redirect_from:
+  - /resume
+  - /awards/
+  - /teaching/
+  - /talks/
+---
+{% include base_path %}
+{% assign cv = site.data.cv %}
+
+<div class="cv-top">
+  <p class="page-lead">Remote sensing and geospatial scientist with nine years of experience in deep learning, satellite image analysis, GIS, spatial analysis and Earth observation data science.</p>
+  <a class="btn-x btn-x--primary" href="{{ cv.pdf | prepend: base_path }}"><i class="fas fa-download" aria-hidden="true"></i> Full CV (PDF)</a>
+</div>
+
+<nav class="cv-toc" aria-label="CV sections">
+  <a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#grants">Grants</a><a href="#talks">Presentations</a><a href="#teaching">Teaching</a><a href="#service">Service</a><a href="#awards">Awards</a>
+</nav>
+
+<h2 id="experience" class="cv-h"><i class="fas fa-briefcase" aria-hidden="true"></i> Research experience</h2>
+<ol class="timeline">
+  {% for e in cv.experience %}
+    <li class="timeline__item reveal{% if e.current %} is-current{% endif %}">
+      <div class="timeline__when">{{ e.period }}</div>
+      <div class="timeline__card">
+        <h3>{{ e.role }}</h3>
+        <p class="timeline__org">{{ e.org }} · {{ e.place }}</p>
+        {% if e.advisor %}<p class="timeline__adv">Advisor: {{ e.advisor }}</p>{% endif %}
+        <ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+    </li>
+  {% endfor %}
+</ol>
+
+<h2 id="education" class="cv-h"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</h2>
+<ol class="timeline timeline--edu">
+  {% for e in cv.education %}
+    <li class="timeline__item reveal">
+      <div class="timeline__when">{{ e.period }}</div>
+      <div class="timeline__card">
+        <h3>{{ e.degree }}</h3>
+        <p class="timeline__org">{{ e.org }}</p>
+        {% if e.note %}<p class="timeline__note">{{ e.note }}</p>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>
+
+<h2 id="skills" class="cv-h"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> Skills</h2>
+<div class="skills">
+  {% for s in cv.skills %}
+    <div class="skill reveal">
+      <h3><i class="fas fa-{{ s.icon }}" aria-hidden="true"></i> {{ s.group }}</h3>
+      <ul class="tags">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+</div>
+
+<h2 id="grants" class="cv-h"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i> Grants & fellowships</h2>
+<ul class="rows">
+  {% for g in cv.grants %}<li><span class="rows__when">{{ g.period }}</span><span class="rows__what"><strong>{{ g.title }}</strong><small>{{ g.detail }}</small></span></li>{% endfor %}
+</ul>
+
+<h2 id="talks" class="cv-h"><i class="fas fa-person-chalkboard" aria-hidden="true"></i> Conference presentations</h2>
+<ul class="rows">
+  {% for t in cv.talks %}<li><span class="rows__when">{{ t.year }} <span class="badge badge--{{ t.type | downcase }}">{{ t.type }}</span></span><span class="rows__what"><strong>{{ t.title }}</strong><small>{{ t.venue }}</small></span></li>{% endfor %}
+</ul>
+
+<h2 id="teaching" class="cv-h"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> Teaching</h2>
+<ul class="rows">
+  {% for t in cv.teaching %}<li><span class="rows__when">{{ t.period }}</span><span class="rows__what"><strong>{{ t.role }}: {{ t.course }}</strong><small>{{ t.org }}. {{ t.note }}</small></span></li>{% endfor %}
+</ul>
+
+<h2 id="service" class="cv-h"><i class="fas fa-handshake-angle" aria-hidden="true"></i> Service & leadership</h2>
+<ul class="rows">
+  {% for l in cv.leadership %}<li><span class="rows__when">{{ l.period }}</span><span class="rows__what"><strong>{{ l.role }}</strong><small>{{ l.org }}. {{ l.note }}</small></span></li>{% endfor %}
+</ul>
+
+<h2 id="awards" class="cv-h"><i class="fas fa-award" aria-hidden="true"></i> Honors & awards</h2>
+<ul class="rows rows--compact">
+  {% for a in cv.awards %}<li><span class="rows__when">{{ a.period }}</span><span class="rows__what"><strong>{{ a.title }}</strong></span></li>{% endfor %}
+</ul>

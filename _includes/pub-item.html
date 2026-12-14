@@ -1,0 +1,22 @@
+{% include base_path %}
+{% assign pub = include.pub %}
+{% assign authors_html = pub.authors | escape | replace: "Gao, B.", '<strong class="me">Gao, B.</strong>' | replace: "*", '<sup class="mentee" title="Student mentee">*</sup>' %}
+{% capture cite %}{{ pub.authors | remove: "*" }} ({{ pub.year }}). {{ pub.title }}.{% if pub.venue %} {{ pub.venue }}{% if pub.details %}, {{ pub.details }}{% endif %}.{% else %} Manuscript in preparation.{% endif %}{% if pub.doi %} https://doi.org/{{ pub.doi }}{% endif %}{% endcapture %}
+<li class="pub reveal{% if pub.first_author %} pub--first{% endif %}">
+  <div class="pub__rail">
+    <span class="pub__year">{{ pub.year }}</span>
+    {% if pub.status == 'preparation' %}<span class="badge badge--prep">In prep</span>{% elsif pub.first_author %}<span class="badge badge--first">1st author</span>{% endif %}
+  </div>
+  <div class="pub__body">
+    <h3 class="pub__title">{% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+    <p class="pub__authors">{{ authors_html }}</p>
+    <p class="pub__venue">{% if pub.venue %}<em>{{ pub.venue }}</em>{% if pub.details %}, {{ pub.details }}{% endif %}{% else %}Manuscript in preparation{% endif %}{% if pub.note %} <span class="pub__note">({{ pub.note }})</span>{% endif %}</p>
+    <div class="pub__links">
+      {% if pub.topic %}<span class="chip chip--topic">{{ pub.topic }}</span>{% endif %}
+      {% if pub.doi %}<a class="chip chip--link" href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i> DOI</a>{% endif %}
+      {% if pub.code %}<a class="chip chip--code" href="{{ pub.code }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
+      {% if pub.project %}<a class="chip" href="{{ base_path }}/projects/#{{ pub.project }}"><i class="fas fa-layer-group" aria-hidden="true"></i> Project</a>{% endif %}
+      <button type="button" class="chip chip--btn js-cite" data-cite="{{ cite | strip | escape }}"><i class="fas fa-quote-right" aria-hidden="true"></i> <span>Cite</span></button>
+    </div>
+  </div>
+</li>

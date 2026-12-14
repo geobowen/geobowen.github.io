@@ -4,33 +4,39 @@ title: "Publications"
 permalink: /publications/
 author_profile: true
 ---
-
-{% if site.author.googlescholar %}
-<div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar
-    profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
+{% assign published = site.data.publications | where: "status", "published" %}
+{% assign prep = site.data.publications | where: "status", "preparation" %}
+{% assign firsts = published | where: "first_author", true %}
+{% assign with_code = published | where_exp: "p", "p.code" %}
 
-<!-- New style rendering if publication categories are defined -->
-<!-- 
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
+<div class="pub-summary">
+  <div class="pub-stat"><strong>{{ published.size }}</strong><span>peer-reviewed papers</span></div>
+  <div class="pub-stat"><strong>{{ firsts.size }}</strong><span>first-author</span></div>
+  <div class="pub-stat"><strong>{{ prep.size }}</strong><span>in preparation</span></div>
+  <div class="pub-stat"><strong>{{ with_code.size }}</strong><span>with open code</span></div>
+  {% if site.author.googlescholar %}
+    <a class="btn-x btn-x--primary pub-summary__btn" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+  {% endif %}
+</div>
+<p class="legend"><strong class="me">Gao, B.</strong> = me &nbsp;·&nbsp; <sup class="mentee">*</sup> student mentee &nbsp;·&nbsp; <i class="fas fa-quote-right" aria-hidden="true"></i> Cite copies an APA-style reference</p>
+
+{% if prep.size > 0 %}
+  <h2 class="year-head"><span>In preparation</span></h2>
+  <ol class="pubs">
+    {% for pub in prep %}{% include pub-item.html pub=pub %}{% endfor %}
+  </ol>
 {% endif %}
--->
+
+{% assign by_year = published | group_by: "year" | sort: "name" | reverse %}
+{% for g in by_year %}
+  <h2 class="year-head"><span>{{ g.name }}</span><small>{{ g.items.size }} {% if g.items.size == 1 %}paper{% else %}papers{% endif %}</small></h2>
+  <ol class="pubs">
+    {% for pub in g.items %}{% include pub-item.html pub=pub %}{% endfor %}
+  </ol>
+{% endfor %}
+
+<h2 class="year-head"><span>Peer review</span></h2>
+<ul class="review-list">
+  {% for r in site.data.cv.review %}<li><i class="fas fa-magnifying-glass" aria-hidden="true"></i> {{ r.journal }} <span>×{{ r.count }}</span></li>{% endfor %}
+</ul>

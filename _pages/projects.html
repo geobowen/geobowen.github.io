@@ -1,0 +1,61 @@
+---
+layout: archive
+title: "Projects"
+permalink: /projects/
+author_profile: true
+redirect_from:
+  - /portfolio/
+  - /research/
+filters:
+  - { key: all, label: "All" }
+  - { key: wildlife, label: "Wildlife & disease", icon: paw }
+  - { key: landforms, label: "Landforms & geomorphology", icon: mountain-sun }
+  - { key: hazards, label: "Natural hazards", icon: hill-rockslide }
+  - { key: geodata, label: "Geodata & software", icon: database }
+more_code:
+  - { name: mrcnn4yardang, url: "https://github.com/geobowen/mrcnn4yardang", lang: Python, text: "Mask R-CNN for detecting and classifying yardangs (Remote Sensing 2021)." }
+  - { name: yardang-pls-sem, url: "https://github.com/geobowen/yardang-pls-sem", lang: Jupyter, text: "ERA5 download, Moran's I, QGIS batch processing and PLS-SEM analysis for yardangs." }
+  - { name: lsd-dune, url: "https://github.com/geobowen/lsd-dune", lang: C, text: "Line-segment detection of linear dune crests with wind-rose analysis." }
+---
+{% include base_path %}
+{% assign projects = site.data.projects %}
+
+<p class="page-lead">Research and engineering projects from ten years of work, spanning wildlife monitoring from space, desert landforms, natural hazards and geospatial software.</p>
+
+<div class="filters" role="toolbar" aria-label="Filter projects">
+  {% for f in page.filters %}
+    {% if f.key == 'all' %}
+      {% assign n = projects.size %}
+    {% else %}
+      {% assign subset = projects | where: "category", f.key %}{% assign n = subset.size %}
+    {% endif %}
+    <button type="button" class="filter{% if f.key == 'all' %} is-active{% endif %}" data-filter="{{ f.key }}" aria-pressed="{% if f.key == 'all' %}true{% else %}false{% endif %}">
+      {% if f.icon %}<i class="fas fa-{{ f.icon }}" aria-hidden="true"></i>{% endif %}{{ f.label }}<span class="filter__n">{{ n }}</span>
+    </button>
+  {% endfor %}
+</div>
+
+<div class="pgrid">
+  {% for p in projects %}
+    {% include project-card.html p=p %}
+  {% endfor %}
+</div>
+
+<section class="code-strip reveal" aria-labelledby="code-title">
+  <header class="section__head section__head--row">
+    <div>
+      <p class="kicker">Open source</p>
+      <h2 id="code-title">Code on GitHub</h2>
+    </div>
+    <a class="link-arrow" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">github.com/{{ site.author.github }} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </header>
+  <div class="repos">
+    {% for r in page.more_code %}
+      <a class="repo" href="{{ r.url }}" target="_blank" rel="noopener">
+        <span class="repo__name"><i class="fab fa-github" aria-hidden="true"></i> {{ r.name }}</span>
+        <span class="repo__text">{{ r.text }}</span>
+        <span class="repo__lang"><span class="lang-dot lang-dot--{{ r.lang | downcase }}"></span>{{ r.lang }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

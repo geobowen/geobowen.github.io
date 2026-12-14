@@ -1,0 +1,138 @@
+# Content for /cv/. Edit here; the page layout lives in _pages/cv.html.
+
+pdf: /assets/CV_Gao_2026_Academia.pdf
+
+experience:
+  - role: Postdoctoral Associate
+    org: Department of Ecology and Evolutionary Biology, Yale University
+    place: New Haven, USA
+    period: Apr 2025 – present
+    advisor: Dr. Vanessa O. Ezenwa
+    current: true
+    points:
+      - Built a deep-learning workflow (Efficient U-Net) to detect individual African buffalo across Kruger National Park from very-high-resolution satellite imagery.
+      - Evaluated detection performance with individual- and group-level spatially explicit metrics; applied the model at landscape scale and cross-validated against aerial census data and long-term species distributions.
+      - Convert satellite-detected animal locations into herd-level measures of spatial organization (nearest-neighbour distances, spatial extent, network-based measures).
+      - Combine satellite observations with captive experiments, GPS and disease-surveillance data to investigate links between wildlife spatial organization and bovine tuberculosis prevalence.
+  - role: PhD Researcher
+    org: School of Earth Sciences, Zhejiang University
+    place: Hangzhou, China
+    period: Sep 2017 – Sep 2023
+    advisor: Dr. Ninghua Chen
+    points:
+      - Built and published a COCO-format geospatial dataset for yardang segmentation from Google Earth imagery.
+      - Developed CNN-based models to detect, classify and delineate yardangs, and used them to map 680,000+ yardangs across the Qaidam Basin.
+      - Automated the measurement of landform geometry (length, width, area, aspect, orientation) and combined it with topographic, climatic and environmental data to identify the drivers of yardang development.
+      - Collaborated on computer-vision methods for extracting other geological and geomorphological features from satellite and UAV imagery.
+  - role: Visiting PhD Researcher
+    org: Department of Geoinformatics (Z_GIS), University of Salzburg
+    place: Salzburg, Austria
+    period: Jun 2021 – Jun 2022
+    advisor: Prof. Dr. Thomas Blaschke
+    points:
+      - Applied Mask R-CNN and U-Net to automated landslide mapping from multispectral and SAR imagery.
+  - role: Research Scientist
+    org: China National Silk Museum
+    place: Hangzhou, China
+    period: Jan 2020 – Dec 2022
+    points:
+      - Developed PostgreSQL/PostGIS geospatial databases and data-integration workflows for mixed silk cultural-relic and geographic datasets.
+      - Coordinated data collection, integration, quality control, spatialization and database maintenance across multiple stakeholders.
+  - role: Software Developer
+    org: Second Institute of Oceanography, Ministry of Natural Resources of China
+    place: Hangzhou, China
+    period: Jan 2018 – Dec 2019
+    points:
+      - Developed a cross-platform GIS application for coastal environmental monitoring with C++, Qt and QGIS; provided technical documentation and user support.
+
+education:
+  - degree: PhD, Remote Sensing and Geographic Information Systems
+    org: Zhejiang University, Hangzhou, China
+    period: 2017 – 2023
+    note: "Thesis: Spatial distribution characteristics of yardang landforms and their impact factors in the Qaidam Basin based on multi-source remote sensing data. Advisor: Dr. Ninghua Chen."
+  - degree: Visiting PhD Fellow, Geoinformatics
+    org: University of Salzburg, Salzburg, Austria
+    period: 2021 – 2022
+    note: "Fellowship, International Cooperative Research and Exchange Programs. Advisor: Prof. Dr. Thomas Blaschke."
+  - degree: B.Eng, Geodesy and Geomatics Engineering · Minor in Business Administration
+    org: Hohai University, Nanjing, China
+    period: 2013 – 2017
+    note: "Top 10% of class (GPA 4.6 / 5.0)."
+
+skills:
+  - group: Programming
+    icon: code
+    items: [Python, R, C++, SQL]
+  - group: Geoinformatics
+    icon: earth-asia
+    items: [Rasterio, GDAL, Shapely, xarray, QGIS, ArcGIS Pro, Google Earth Engine, Agisoft Metashape]
+  - group: Deep learning & data
+    icon: brain
+    items: [PyTorch, TensorFlow, scikit-learn, pandas / geopandas, HPC]
+  - group: Statistical modelling
+    icon: diagram-project
+    items: [Spatial autocorrelation & regression, Structural Equation Modelling (SEM), GLMM]
+  - group: Developer tools
+    icon: code-branch
+    items: [Git / GitHub, PostgreSQL / PostGIS, Docker]
+  - group: Languages
+    icon: globe
+    items: [Chinese (native), English (C1), French (conversational)]
+
+grants:
+  - period: 2021 – 2022
+    title: Zhejiang University International Cooperative Research and Exchange Programs Fellowship
+    detail: Recipient · $8,500
+  - period: 2020 – 2022
+    title: "National Key R&D Program of China — Development of Jinshow World Silk Interactive Map"
+    detail: Participant · $30,000 · Lead N. Chen
+
+talks:
+  - type: Oral
+    year: 2026
+    title: Satellite-based analysis of wildlife spatial organization in relation to disease prevalence
+    venue: Yale EEB Postdoc Bonanza
+  - type: Poster
+    year: 2026
+    title: Linking disease prevalence to wildlife spatial organization using very high-resolution satellite imagery
+    venue: Ecology and Evolution of Infectious Diseases (EEID)
+  - type: Poster
+    year: 2021
+    title: Automated mapping and characterization of yardangs using deep learning
+    venue: Zhejiang University Geoscience Academic Festival
+
+teaching:
+  - period: 2018 – 2021
+    role: Graduate Teaching Assistant
+    course: Remote Sensing Geo-Analysis
+    org: Zhejiang University (Dr. Ninghua Chen)
+    note: Prepared lectures and lab material; advised 200+ students on research design, experiments and weekly assignments.
+
+review:
+  - { journal: Aeolian Research, count: 3 }
+  - { journal: Geomorphology, count: 1 }
+  - { journal: Journal for Nature Conservation, count: 1 }
+
+leadership:
+  - role: Vice Director, Publicity Department
+    org: Doctoral Students' Association, Zhejiang University
+    period: 2017 – 2018
+    note: Ran the association's WeChat account (30k+ followers); designed logos, posters and visual material for university events.
+  - role: College Counselor
+    org: Chu Kochen Honors College, Zhejiang University
+    period: 2018 – 2019
+    note: Supported 100+ students with awards evaluation, career development, funding and day-to-day affairs.
+  - role: Leader, Choir of the Graduate Art Troupe
+    org: Zhejiang University
+    period: 2018 – 2019
+    note: Organized 5 university-level performances; led a team of 13 to 4 gold awards at the 11th Singapore Chinese Vocal International Competition.
+
+awards:
+  - { period: "2017 – 2021", title: "Outstanding Graduate Leader, Zhejiang University" }
+  - { period: "2019 – 2021", title: "Award of Honor for Graduates, Zhejiang University" }
+  - { period: "2020 – 2021", title: "Graduate of Merit / Triple-A Graduate, Zhejiang University" }
+  - { period: "2020 – 2021", title: "Nandu Scholarship, Zhejiang University" }
+  - { period: "2018 – 2019", title: "Scholarship for Excellence in Arts and Sports, Zhejiang University" }
+  - { period: "2013 – 2017", title: "Scholarships for Academic Excellence, Hohai University" }
+  - { period: "2015 – 2017", title: "Excellent Student, Hohai University" }
+  - { period: "2015", title: "BeiDou-Cup China Adolescents Science & Technology Invention Contest — 3rd Prize" }

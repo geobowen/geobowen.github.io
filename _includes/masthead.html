@@ -4,20 +4,29 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button aria-label="More pages"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="{{ base_path }}/" class="brand"><span class="brand__mark" aria-hidden="true">BG</span><span class="brand__name">{{ site.title }}</span></a>
+          </li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
-              {% else %}
+            {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            {% assign active = '' %}
+            {% if page.url == link.url %}{% assign active = 'is-active' %}{% endif %}
+            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}" class="{{ active }}">{{ link.title }}</a></li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <!-- Kept outside #site-nav: the greedy-nav script binds to every button inside it -->
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <i class="fas fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        <i class="fas fa-sun theme-toggle__sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </div>
