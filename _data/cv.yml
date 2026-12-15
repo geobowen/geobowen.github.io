@@ -1,6 +1,6 @@
 # Content for /cv/. Edit here; the page layout lives in _pages/cv.html.
 
-pdf: /assets/CV_Gao_2026_Academia.pdf
+pdf: /assets/CV_Gao_Academia_Dec2026.pdf
 
 experience:
   - role: Postdoctoral Associate
@@ -10,82 +10,85 @@ experience:
     advisor: Dr. Vanessa O. Ezenwa
     current: true
     points:
-      - Built a deep-learning workflow (Efficient U-Net) to detect individual African buffalo across Kruger National Park from very-high-resolution satellite imagery.
-      - Evaluated detection performance with individual- and group-level spatially explicit metrics; applied the model at landscape scale and cross-validated against aerial census data and long-term species distributions.
-      - Convert satellite-detected animal locations into herd-level measures of spatial organization (nearest-neighbour distances, spatial extent, network-based measures).
-      - Combine satellite observations with captive experiments, GPS and disease-surveillance data to investigate links between wildlife spatial organization and bovine tuberculosis prevalence.
+      - Built an annotated dataset of 15,000+ point labels for detecting individual buffalo in very-high-resolution (VHR) WorldView-2/3 satellite imagery.
+      - Developed EffUNet to detect and count buffalo, and benchmarked it against segmentation, density-based and object-detection models (UNet, SealNet, LCFCN, and YOLO), reaching an F1 score of 0.83.
+      - Quantified how detection errors affect estimates of within-herd spatial patterns, and identified metrics that remain robust for inferring animal spatial organization from imperfect model output.
+      - Developed scalable inference workflows for landscape-level wildlife monitoring, and validated detections against independent aerial censuses and species distribution models.
+      - Integrated multimodal data such as satellite-derived herd structure, GPS telemetry, disease surveillance and environmental covariates in ML-based models to test whether herd spatial organization is associated with disease prevalence.
   - role: PhD Researcher
     org: School of Earth Sciences, Zhejiang University
     place: Hangzhou, China
     period: Sep 2017 – Sep 2023
     advisor: Dr. Ninghua Chen
     points:
-      - Built and published a COCO-format geospatial dataset for yardang segmentation from Google Earth imagery.
-      - Developed CNN-based models to detect, classify and delineate yardangs, and used them to map 680,000+ yardangs across the Qaidam Basin.
-      - Automated the measurement of landform geometry (length, width, area, aspect, orientation) and combined it with topographic, climatic and environmental data to identify the drivers of yardang development.
-      - Collaborated on computer-vision methods for extracting other geological and geomorphological features from satellite and UAV imagery.
+      - Built and published a COCO-format instance-segmentation dataset of yardangs from VHR Google Earth imagery.
+      - Developed a scalable Mask R-CNN pipeline to detect, classify and delineate yardangs, reaching a mAP@0.5 of 0.87.
+      - Mapped 680,000+ yardangs across the Qaidam Basin (~37,000 km²) and extracted their morphometric traits (length, width, area, orientation), producing the first basin-wide, fine-scale map of yardang distribution and morphology.
+      - Combined topographic, climatic, and soil data in structural equation models (PLS-SEM) to quantify how environmental factors shape yardang formation and development.
+      - Contributed computer vision methods for mapping landforms from satellite, UAV, and multibeam bathymetry data.
   - role: Visiting PhD Researcher
     org: Department of Geoinformatics (Z_GIS), University of Salzburg
     place: Salzburg, Austria
     period: Jun 2021 – Jun 2022
     advisor: Prof. Dr. Thomas Blaschke
     points:
-      - Applied Mask R-CNN and U-Net to automated landslide mapping from multispectral and SAR imagery.
-  - role: Research Scientist
+      - Developed and tested deep learning models (UNet, Mask R-CNN) for landslide mapping across SAR (TerraSAR-X), optical (Landsat) and fused multi-source data (Landslide4Sense benchmark) combining Sentinel-2 imagery with elevation and slope.
+
+additional:
+  - role: Research Assistant
     org: China National Silk Museum
     place: Hangzhou, China
     period: Jan 2020 – Dec 2022
     points:
-      - Developed PostgreSQL/PostGIS geospatial databases and data-integration workflows for mixed silk cultural-relic and geographic datasets.
-      - Coordinated data collection, integration, quality control, spatialization and database maintenance across multiple stakeholders.
+      - Designed the PostgreSQL/PostGIS database and data pipelines for the Jinshow World Silk Interactive Map, a platform that integrates 13,000+ global silk-heritage records. Geocoded heterogeneous text records and produced web basemaps and map tiles.
+      - Contributed to platform development, including prototyping, server configuration and deployment for live demonstrations.
   - role: Software Developer
     org: Second Institute of Oceanography, Ministry of Natural Resources of China
     place: Hangzhou, China
     period: Jan 2018 – Dec 2019
     points:
-      - Developed a cross-platform GIS application for coastal environmental monitoring with C++, Qt and QGIS; provided technical documentation and user support.
+      - Developed a cross-platform GIS application using C++, Qt, and QGIS for coastal environmental monitoring, with automated retrieval of public satellite data, multi-source geospatial data management and custom imagery processing.
 
 education:
-  - degree: PhD, Remote Sensing and Geographic Information Systems
+  - degree: PhD, Remote Sensing and Geographic Information Systems (GIS)
     org: Zhejiang University, Hangzhou, China
     period: 2017 – 2023
-    note: "Thesis: Spatial distribution characteristics of yardang landforms and their impact factors in the Qaidam Basin based on multi-source remote sensing data. Advisor: Dr. Ninghua Chen."
-  - degree: Visiting PhD Fellow, Geoinformatics
+    note: "Thesis: Spatial distribution and controlling factors of yardang landforms in the Qaidam Basin from multi-source remote sensing data. Advisor: Dr. Ninghua Chen."
+  - degree: Visiting PhD Student, Geoinformatics
     org: University of Salzburg, Salzburg, Austria
     period: 2021 – 2022
-    note: "Fellowship, International Cooperative Research and Exchange Programs. Advisor: Prof. Dr. Thomas Blaschke."
   - degree: B.Eng, Geodesy and Geomatics Engineering · Minor in Business Administration
     org: Hohai University, Nanjing, China
     period: 2013 – 2017
-    note: "Top 10% of class (GPA 4.6 / 5.0)."
+    note: "Graduated in the top 10% of the class (GPA: 4.6/5.0)."
 
 skills:
   - group: Programming
     icon: code
     items: [Python, R, C++, SQL]
-  - group: Geoinformatics
-    icon: earth-asia
-    items: [Rasterio, GDAL, Shapely, xarray, QGIS, ArcGIS Pro, Google Earth Engine, Agisoft Metashape]
-  - group: Deep learning & data
+  - group: Deep learning & computer vision
     icon: brain
-    items: [PyTorch, TensorFlow, scikit-learn, pandas / geopandas, HPC]
-  - group: Statistical modelling
-    icon: diagram-project
-    items: [Spatial autocorrelation & regression, Structural Equation Modelling (SEM), GLMM]
-  - group: Developer tools
+    items: [PyTorch, TensorFlow, OpenCV, scikit-image, CNNs, Semantic segmentation, Object detection]
+  - group: Geospatial
+    icon: earth-asia
+    items: [GDAL, Rasterio, xarray, Shapely, GeoPandas, QGIS, ArcGIS Pro, Google Earth Engine]
+  - group: Statistical & ML modeling
+    icon: chart-line
+    items: [Spatial autocorrelation and regression, SEM, GLMM, Network analysis, Random forests, SHAP]
+  - group: Computing & development
     icon: code-branch
-    items: [Git / GitHub, PostgreSQL / PostGIS, Docker]
+    items: [High-performance computing (HPC), PostgreSQL/PostGIS, Git / GitHub, Docker]
   - group: Languages
     icon: globe
-    items: [Chinese (native), English (C1), French (conversational)]
+    items: [Chinese (native), English (proficient / C1), French (intermediate / B1)]
 
 grants:
-  - period: 2021 – 2022
-    title: Zhejiang University International Cooperative Research and Exchange Programs Fellowship
-    detail: Recipient · $8,500
   - period: 2020 – 2022
-    title: "National Key R&D Program of China — Development of Jinshow World Silk Interactive Map"
-    detail: Participant · $30,000 · Lead N. Chen
+    title: "National Key R&D Program of China — Development of Jinshow World Silk Interactive Map: an information database and demonstration platform for world silk cultural heritage"
+    detail: "Participant · ~$30,000 · PI: N. Chen"
+  - period: 2021 – 2022
+    title: Zhejiang University International Cooperative Research and Exchange Program Fellowship
+    detail: ~$8,500
 
 talks:
   - type: Oral
@@ -115,17 +118,17 @@ review:
 
 leadership:
   - role: Vice Director, Publicity Department
-    org: Doctoral Students' Association, Zhejiang University
+    org: Doctoral Student Association, Zhejiang University
     period: 2017 – 2018
-    note: Ran the association's WeChat account (30k+ followers); designed logos, posters and visual material for university events.
+    note: Managed the association's official social media account (30k+ followers) and designed visual materials for university events.
   - role: College Counselor
     org: Chu Kochen Honors College, Zhejiang University
     period: 2018 – 2019
-    note: Supported 100+ students with awards evaluation, career development, funding and day-to-day affairs.
-  - role: Leader, Choir of the Graduate Art Troupe
+    note: Assisted 100+ students on award applications, career development, funding, and daily affairs.
+  - role: Leader, Graduate Choir
     org: Zhejiang University
     period: 2018 – 2019
-    note: Organized 5 university-level performances; led a team of 13 to 4 gold awards at the 11th Singapore Chinese Vocal International Competition.
+    note: Led a 13-member team at the 11th Singapore Chinese Vocal International Competition, winning 4 gold awards.
 
 awards:
   - { period: "2017 – 2021", title: "Outstanding Graduate Leader, Zhejiang University" }

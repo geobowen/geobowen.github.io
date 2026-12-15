@@ -13,17 +13,32 @@ redirect_from:
 {% assign cv = site.data.cv %}
 
 <div class="cv-top">
-  <p class="page-lead">Remote sensing and geospatial scientist with nine years of experience in deep learning, satellite image analysis, GIS, spatial analysis and Earth observation data science.</p>
+  <p class="page-lead">My research focuses on developing AI-driven methods for environmental monitoring using Earth observation data, combining remote sensing, computer vision, and deep learning.</p>
   <a class="btn-x btn-x--primary" href="{{ cv.pdf | prepend: base_path }}"><i class="fas fa-download" aria-hidden="true"></i> Full CV (PDF)</a>
 </div>
 
 <nav class="cv-toc" aria-label="CV sections">
-  <a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#grants">Grants</a><a href="#talks">Presentations</a><a href="#teaching">Teaching</a><a href="#service">Service</a><a href="#awards">Awards</a>
+  <a href="#experience">Experience</a><a href="#additional">Additional experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#grants">Grants</a><a href="#talks">Presentations</a><a href="#teaching">Teaching</a><a href="#service">Service</a><a href="#awards">Awards</a>
 </nav>
 
 <h2 id="experience" class="cv-h"><i class="fas fa-briefcase" aria-hidden="true"></i> Research experience</h2>
 <ol class="timeline">
   {% for e in cv.experience %}
+    <li class="timeline__item reveal{% if e.current %} is-current{% endif %}">
+      <div class="timeline__when">{{ e.period }}</div>
+      <div class="timeline__card">
+        <h3>{{ e.role }}</h3>
+        <p class="timeline__org">{{ e.org }} · {{ e.place }}</p>
+        {% if e.advisor %}<p class="timeline__adv">Advisor: {{ e.advisor }}</p>{% endif %}
+        <ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+    </li>
+  {% endfor %}
+</ol>
+
+<h2 id="additional" class="cv-h"><i class="fas fa-laptop-code" aria-hidden="true"></i> Additional experience</h2>
+<ol class="timeline">
+  {% for e in cv.additional %}
     <li class="timeline__item reveal{% if e.current %} is-current{% endif %}">
       <div class="timeline__when">{{ e.period }}</div>
       <div class="timeline__card">

@@ -7,7 +7,7 @@
 
 - year: 2026
   status: published
-  authors: "Weber, M.E., Atim, G., Espejo, C., Gao, B., Osew, I.L., Ramesh, A., Rogers, W., Webber, C., Ezenwa, V.O."
+  authors: "Weber, M.E., Atim, G., Espejo, C., Gao, B., Osew, I.L., Ramesh, A., Rogers, W., Webber, C., & Ezenwa, V.O."
   title: "Coinfection in context: a framework for understanding variability in parasite interactions"
   venue: "Philosophical Transactions of the Royal Society B: Biological Sciences"
   details: "381(1964), 20250283"
@@ -103,8 +103,8 @@
 - year: 2026
   status: preparation
   first_author: true
-  authors: "Gao, B., Rogers, W., Ferreira, S., Hughey, L., Robinson, C., Stabach, J., Zaytar, A., Ezenwa, V.O."
-  title: "Scalable satellite detection of African buffalo: A deep learning approach validated against aerial census data"
+  authors: "Gao, B., Rogers, W., Hughey, L., Robinson, C., Stabach, J., Zaytar, A., Ezenwa, V.O."
+  title: "From individuals to structure: How reliably can deep learning recover herd spatial organization from satellite imagery?"
   topic: Deep learning · Wildlife
   project: buffalo-detection
 

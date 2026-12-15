@@ -28,10 +28,14 @@
     satellite imagery across Kruger National Park, South Africa, and checks those detections
     against independent aerial census data.
   highlights:
-    - Built training and validation datasets and an Efficient U-Net detection model for individual animals.
-    - Evaluated performance with individual- and group-level, spatially explicit metrics.
-    - Applied the model at landscape scale and cross-validated against aerial censuses and long-term species distributions.
-  tags: [PyTorch, U-Net, VHR satellite imagery, Object detection, HPC]
+    - Built an annotated dataset of 15,000+ point labels for detecting individual buffalo in VHR WorldView-2/3 satellite imagery.
+    - Developed EffUNet and benchmarked it against segmentation, density-based and object-detection models (UNet, SealNet, LCFCN, and YOLO).
+    - Quantified how detection errors affect estimates of within-herd spatial patterns, and identified metrics that remain robust to imperfect model output.
+    - Developed scalable inference workflows and validated detections against independent aerial censuses and species distribution models.
+  metrics:
+    - { value: "15k+", label: "point labels" }
+    - { value: "0.83", label: "F1 score" }
+  tags: [PyTorch, U-Net, WorldView-2/3, VHR satellite imagery, Object detection, HPC]
   links:
     - { label: "Manuscript in preparation", type: paper }
     - { label: "Wildebeest-UNet (reference pipeline)", url: "https://github.com/geobowen/Wildebeest-UNet", type: fork }
@@ -50,9 +54,9 @@
     then links those measures to bovine tuberculosis (bTB) prevalence.
   highlights:
     - Herd-level metrics including nearest-neighbour distances, spatial extent and network-based measures.
-    - Combines satellite observations with captive experiments, GPS telemetry and disease-surveillance data.
+    - Integrates multimodal data (satellite-derived herd structure, GPS telemetry, disease surveillance and environmental covariates) in ML-based models.
     - Draws on remote sensing, machine learning, disease ecology and behavioural ecology.
-  tags: [Spatial statistics, Network analysis, Disease ecology, GPS telemetry]
+  tags: [Multimodal data, Network analysis, Disease ecology, GPS telemetry]
   links:
     - { label: "Oral talk · Yale EEB Postdoc Bonanza 2026", type: talk }
     - { label: "Poster · EEID 2026", type: talk }
@@ -95,11 +99,12 @@
     Basin-scale deep-learning mapping of yardangs, with each landform's geometry measured and
     their abundance linked to wind, soil, topography and climate using structural equation modelling.
   highlights:
-    - Mapped more than 680,000 individual yardangs with the trained CNN model.
-    - Automated workflows to measure length, width, area, aspect and orientation of every landform.
+    - Mapped 680,000+ yardangs across the Qaidam Basin, producing the first basin-wide, fine-scale map of yardang distribution and morphology.
+    - Extracted morphometric traits (length, width, area, orientation) for every mapped landform.
     - Used PLS-SEM, spatial autocorrelation (Moran's I) and ERA5 reanalysis to find the environmental drivers of yardang development.
   metrics:
     - { value: "680k+", label: "yardangs mapped" }
+    - { value: "~37,000", label: "km² covered" }
   tags: [Deep learning, PLS-SEM, Moran's I, ERA5, QGIS automation, GDAL]
   links:
     - { label: "Geomorphology (2025)", url: "https://doi.org/10.1016/j.geomorph.2024.109575", type: paper }
@@ -133,13 +138,14 @@
   category: hazards
   icon: hill-rockslide
   summary: >-
-    Automated landslide inventory mapping with Mask R-CNN and U-Net on multispectral and SAR
-    imagery, carried out with the Risk, Hazard & Climate and EO Analytics groups during a visiting
-    PhD fellowship.
+    Landslide mapping with Mask R-CNN and U-Net across SAR, optical and fused multi-source data,
+    carried out with the Risk, Hazard & Climate and EO Analytics groups during a visiting
+    PhD stay.
   highlights:
-    - Compared instance-segmentation (Mask R-CNN) and semantic-segmentation (U-Net) approaches.
-    - Benchmarked on the multi-sensor Landslide4Sense dataset.
-  tags: [U-Net, Mask R-CNN, Sentinel-1/2, SAR, Hazard mapping]
+    - Developed and tested instance-segmentation (Mask R-CNN) and semantic-segmentation (U-Net) models.
+    - Worked with SAR (TerraSAR-X) and optical (Landsat) imagery.
+    - Used the Landslide4Sense benchmark, which combines Sentinel-2 imagery with elevation and slope.
+  tags: [U-Net, Mask R-CNN, TerraSAR-X, Landsat, Sentinel-2, Data fusion, Hazard mapping]
   links:
     - { label: "Landslide4Sense baseline", url: "https://github.com/geobowen/Landslide4Sense-2022", type: fork }
 
@@ -176,9 +182,12 @@
     A geospatial information database and public demonstration platform for world silk cultural
     heritage, funded by the National Key R&D Program of China.
   highlights:
-    - Designed geospatial databases and data-integration workflows for mixed cultural-relic and geographic datasets.
-    - Coordinated data collection, integration, quality control, spatialization and database maintenance across stakeholders.
-  tags: [PostgreSQL, PostGIS, Python, Data engineering]
+    - Designed the PostgreSQL/PostGIS database and data pipelines for a platform that integrates 13,000+ global silk-heritage records.
+    - Geocoded heterogeneous text records and produced web basemaps and map tiles.
+    - Contributed to platform development, including prototyping, server configuration and deployment for live demonstrations.
+  metrics:
+    - { value: "13k+", label: "heritage records" }
+  tags: [PostgreSQL, PostGIS, Python, Geocoding, Map tiles, Data engineering]
   links:
     - { label: "Live platform", url: "http://jinshow.chinasilkmuseum.com/", type: web }
 
@@ -204,8 +213,8 @@
   category: geodata
   icon: water
   summary: >-
-    A cross-platform desktop GIS for managing and processing raster and vector data in offshore
-    environmental research, with technical documentation and user support.
+    A cross-platform GIS application for coastal environmental monitoring, with automated retrieval
+    of public satellite data, multi-source geospatial data management and custom imagery processing.
   tags: [C++, Qt, QGIS API, Desktop GIS]
   links: []
 
