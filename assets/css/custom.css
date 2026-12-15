@@ -452,6 +452,7 @@ html[data-theme="dark"] .lnk--code { background: #f3f6fb; color: #0b1220 !import
 a.lnk--code:hover { background: var(--accent); border-color: var(--accent); color: #fff !important; }
 .lnk--paper i { color: var(--accent-2); }
 .lnk--fork i { color: var(--accent-3); }
+.lnk--figure i { color: var(--accent); }
 .lnk--static { opacity: .75; font-weight: 500; }
 
 /* filters */

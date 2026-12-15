@@ -13,7 +13,7 @@
 #   highlights list of bullet points (markdown allowed)
 #   tags      short tech/topic chips
 #   metrics   optional list of {value, label} shown as big numbers
-#   links     list of {label, url, type}; type = paper | code | data | web | talk | fork
+#   links     list of {label, url, type}; type = paper | code | data | web | talk | fork | figure
 
 - id: buffalo-detection
   title: Counting African buffalo from space
@@ -21,6 +21,8 @@
   status: ongoing
   place: Yale University · Ezenwa Lab
   category: wildlife
+  image: projects/buffalo-detection.jpg
+  image_credit: "WorldView imagery © Maxar · EffUNet detections"
   icon: satellite
   featured: true
   summary: >-
@@ -37,6 +39,7 @@
     - { value: "0.83", label: "F1 score" }
   tags: [PyTorch, U-Net, WorldView-2/3, VHR satellite imagery, Object detection, HPC]
   links:
+    - { label: "Model comparison figure", url: "/images/projects/buffalo-benchmark.jpg", type: figure }
     - { label: "Manuscript in preparation", type: paper }
     - { label: "Wildebeest-UNet (reference pipeline)", url: "https://github.com/geobowen/Wildebeest-UNet", type: fork }
     - { label: "Data-centric segmentation methods", url: "https://github.com/geobowen/data-centric-satellite-segmentation", type: fork }
